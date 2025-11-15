@@ -1,0 +1,30 @@
+name: CI Pipeline
+
+# Event: kab run hoga?
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest   # Runner (machine)
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3   # Repo ka code runner me laana
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build project
+        run: npm run build
